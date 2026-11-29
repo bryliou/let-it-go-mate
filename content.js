@@ -1,4 +1,4 @@
-const PATTERN = /\bman(chester)?\s*(united|utd)\b|\bMUFC\b|\bold trafford\b/i;
+const PATTERN = /\bman(chester)?\s*(united|utd)\b|\bman\s*u\b|\bMUFC\b|\bold trafford\b/i;
 // "I'm strong" silences a site (all tabs, all its pages) for this long.
 const DISMISS_MS = 24 * 60 * 60 * 1000;
 
@@ -25,7 +25,7 @@ function pageMentionsUnited() {
 
 function showOverlay() {
   const host = document.createElement("div");
-  const shadow = host.attachShadow({ mode: "open" });
+  const shadow = host.attachShadow({ mode: "closed" });
 
   shadow.innerHTML = `
     <style>
